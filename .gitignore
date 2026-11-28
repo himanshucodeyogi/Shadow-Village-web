@@ -1,0 +1,10 @@
+# Build binaries & packages
+*.apk
+*.aab
+
+# Backup directories
+_backup*/
+
+# OS files
+Thumbs.db
+.DS_Store

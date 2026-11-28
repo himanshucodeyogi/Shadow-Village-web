@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="screen-orientation" content="landscape">
+    <meta name="theme-color" content="#030504">
+    <title>Ninja Arashi - Shadow Blade</title>
+    <!-- Procedural Vector Ninja Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='32' r='30' fill='%23080c10' stroke='%2300e5ff' stroke-width='2'/><polygon points='32,10 8,24 56,24' fill='%23111'/><circle cx='32' cy='28' r='10' fill='%230a0a0c'/><ellipse cx='32' cy='26' rx='6' ry='2' fill='%2300e5ff'/></svg>">
+    <link rel="stylesheet" href="css/style.css?v=8.0">
+</head>
+<body>
+
+<div id="gameContainer">
+    <!-- Game Canvas -->
+    <canvas id="gameCanvas" width="1280" height="720"></canvas>
+
+    <!-- 1. PROCEDURAL TITLE SCREEN (Pure Code & SVG Artwork) -->
+    <div id="titleScreen" class="screen-overlay">
+        <!-- Giant Crimson Ink Sun & Splatter -->
+        <div class="title-bg-art">
+            <div class="crimson-sun"></div>
+            <div class="ink-splatter splatter-1"></div>
+            <div class="ink-splatter splatter-2"></div>
+            <div class="ink-splatter splatter-3"></div>
+
+            <!-- Procedural Ninja Silhouette Figure -->
+            <div class="title-ninja-figure">
+                <svg viewBox="0 0 340 500" class="ninja-svg">
+                    <!-- Twin Katanas on Back -->
+                    <line x1="80" y1="20" x2="220" y2="400" stroke="#1a1a1a" stroke-width="8" stroke-linecap="round"/>
+                    <line x1="75" y1="25" x2="65" y2="5" stroke="#d4af37" stroke-width="12" stroke-linecap="round"/>
+                    <line x1="120" y1="10" x2="260" y2="390" stroke="#222" stroke-width="8" stroke-linecap="round"/>
+                    <line x1="115" y1="15" x2="105" y2="-5" stroke="#d4af37" stroke-width="12" stroke-linecap="round"/>
+
+                    <!-- Flowing Crimson Scarf -->
+                    <path d="M 140,160 Q 80,180 30,130 Q 80,150 140,175 Z" fill="#b31b25" opacity="0.95"/>
+                    <path d="M 145,170 Q 70,220 10,210 Q 75,190 145,182 Z" fill="#8f121b" opacity="0.9"/>
+
+                    <!-- Legs & Combat Stance -->
+                    <path d="M 130,280 L 100,430 L 70,470 L 120,470 L 145,350 L 175,350 L 210,470 L 260,470 L 220,420 L 180,280 Z" fill="#08080a"/>
+                    <!-- Leg wraps (Kyahan) -->
+                    <line x1="85" y1="440" x2="110" y2="445" stroke="#333d45" stroke-width="4"/>
+                    <line x1="215" y1="440" x2="240" y2="445" stroke="#333d45" stroke-width="4"/>
+
+                    <!-- Torso & Belt -->
+                    <path d="M 115,160 Q 155,145 195,160 L 185,290 L 125,290 Z" fill="#0c0d10"/>
+                    <rect x="120" y="240" width="70" height="12" fill="#00e5ff" rx="3" filter="drop-shadow(0 0 6px #00e5ff)"/>
+
+                    <!-- Arms & Drawn Blades -->
+                    <path d="M 115,170 L 60,280 L 75,290 L 130,200 Z" fill="#08080a"/>
+                    <path d="M 195,170 L 255,270 L 240,282 L 180,200 Z" fill="#08080a"/>
+                    <!-- Left Katana in Hand -->
+                    <line x1="68" y1="285" x2="40" y2="480" stroke="#ccd5dc" stroke-width="5" stroke-linecap="round" filter="drop-shadow(0 0 4px #00e5ff)"/>
+                    <!-- Right Katana in Hand -->
+                    <line x1="248" y1="276" x2="310" y2="420" stroke="#ccd5dc" stroke-width="5" stroke-linecap="round" filter="drop-shadow(0 0 4px #00e5ff)"/>
+
+                    <!-- Head & Conical Straw Hat (Kasa) -->
+                    <circle cx="155" cy="125" r="26" fill="#08080a"/>
+                    <!-- Kasa Hat -->
+                    <polygon points="155,55 60,115 250,115" fill="#0a0a0d"/>
+                    <polygon points="155,50 150,56 160,56" fill="#b89347"/>
+
+                    <!-- Glowing Cyan Ninja Eyes -->
+                    <ellipse cx="145" cy="125" rx="7" ry="3" fill="#00f0ff" filter="drop-shadow(0 0 8px #00f0ff)"/>
+                    <ellipse cx="165" cy="125" rx="7" ry="3" fill="#00f0ff" filter="drop-shadow(0 0 8px #00f0ff)"/>
+                </svg>
+            </div>
+        </div>
+
+        <!-- Left Title & Branding -->
+        <div class="title-branding">
+            <div class="kanji-title-accent">影の刃</div>
+            <h1 class="game-main-title">NINJA ARASHI</h1>
+            <div class="studio-sub-badge">
+                <span>SHADOW BLADE &bull; STUDIO EDITION</span>
+            </div>
+
+            <!-- Action Buttons: PLAY & SHOP -->
+            <div class="title-buttons-row">
+                <div class="title-play-wrapper" id="btnTitlePlay">
+                    <div class="title-play-shine"></div>
+                    <div class="title-play-btn">
+                        <span class="diamond">&#9670;</span>
+                        <span data-i18n="play">PLAY</span>
+                        <span class="diamond">&#9670;</span>
+                    </div>
+                </div>
+                <div class="title-shop-wrapper" id="btnTitleShop">
+                    <div class="title-shop-btn">
+                        <span class="shop-icon">🥋</span>
+                        <span data-i18n="shop">NINJA SHOP</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="controls-hint-bar">
+            <span>Controls: [A/D or ◄/►] Move &bull; [Space/W] Jump/Wall Jump &bull; [J / Left-Click] Katana Slash &bull; [K / Right-Click] Cross Shuriken &bull; [L / Shift] Dash &bull; [S] Slide &bull; [U] Disguise</span>
+        </div>
+    </div>
+
+    <!-- 2. PROCEDURAL LOBBY SCREEN (Pure CSS & SVG Vector Scenery) -->
+    <div id="lobbyScreen" class="screen-overlay hidden">
+        <!-- Top currency bar -->
+        <div class="lobby-top-bar">
+            <button class="lobby-back-btn" id="btnLobbyBack" title="Return to Title">
+                <span>◀ MENU</span>
+            </button>
+            <div class="currency-group">
+                <div class="curr-item coins">
+                    <span class="icon-coin">🪙</span>
+                    <span id="lobbyCoins">839</span>
+                </div>
+                <div class="curr-item gems">
+                    <span class="icon-gem">💎</span>
+                    <span id="lobbyGems">40</span>
+                </div>
+                <div class="curr-item scrolls">
+                    <span class="icon-scroll">📜</span>
+                    <span id="lobbyScrolls">3/45</span>
+                </div>
+            </div>
+
+            <!-- Top scrolls indicator -->
+            <div class="top-scrolls-display">
+                <span>📜</span>
+                <span>📜</span>
+                <span>📜</span>
+            </div>
+
+            <!-- Top Right Ninja Shop Button -->
+            <button class="lobby-shop-btn" id="btnLobbyShop" title="Open Ninja Shop (दुकान)">
+                <span class="shop-btn-icon">🥋</span>
+                <span class="shop-btn-text">SHOP</span>
+            </button>
+        </div>
+
+        <!-- Center Stage Preview Card (Procedural Vector Ink Landscape) -->
+        <div class="lobby-center">
+            <div class="stage-preview-card">
+                <!-- Procedural Torii Mist Landscape SVG -->
+                <svg viewBox="0 0 540 310" class="stage-landscape-svg">
+                    <defs>
+                        <linearGradient id="mistSky" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#1b332b"/>
+                            <stop offset="50%" stop-color="#3c5f51"/>
+                            <stop offset="100%" stop-color="#739a88"/>
+                        </linearGradient>
+                        <linearGradient id="riverGrad" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#4e7264"/>
+                            <stop offset="60%" stop-color="#c1dad0"/>
+                            <stop offset="100%" stop-color="#eaf3ee"/>
+                        </linearGradient>
+                    </defs>
+
+                    <!-- Sky -->
+                    <rect width="540" height="310" fill="url(#mistSky)"/>
+
+                    <!-- Distant Misty Torii Gate -->
+                    <g opacity="0.6">
+                        <rect x="250" y="140" width="6" height="40" fill="#1b332b"/>
+                        <rect x="284" y="140" width="6" height="40" fill="#1b332b"/>
+                        <rect x="242" y="136" width="56" height="5" fill="#1b332b" rx="2"/>
+                        <rect x="246" y="144" width="48" height="4" fill="#1b332b"/>
+                    </g>
+
+                    <!-- Winding Misty River -->
+                    <path d="M 270,175 Q 260,210 240,240 Q 210,280 270,310 L 330,310 Q 300,270 280,240 Q 280,200 270,175 Z" fill="url(#riverGrad)" opacity="0.9"/>
+
+                    <!-- Background Bamboo Stalks -->
+                    <g fill="#10231c" opacity="0.75">
+                        <rect x="18" y="0" width="8" height="310"/>
+                        <rect x="42" y="0" width="12" height="310"/>
+                        <rect x="74" y="0" width="10" height="310"/>
+                        <rect x="120" y="0" width="7" height="310"/>
+                        <rect x="410" y="0" width="9" height="310"/>
+                        <rect x="445" y="0" width="14" height="310"/>
+                        <rect x="480" y="0" width="8" height="310"/>
+                        <rect x="510" y="0" width="12" height="310"/>
+                    </g>
+
+                    <!-- Silhouette Foreground Banks -->
+                    <path d="M 0,220 Q 90,200 180,240 Q 220,260 210,310 L 0,310 Z" fill="#080e0b"/>
+                    <path d="M 540,210 Q 450,210 360,250 Q 320,270 330,310 L 540,310 Z" fill="#080e0b"/>
+
+                    <!-- Little Bird on Bamboo Cable -->
+                    <line x1="140" y1="120" x2="300" y2="135" stroke="#162c23" stroke-width="1.5"/>
+                    <circle cx="195" cy="124" r="3.5" fill="#080e0b"/>
+                </svg>
+
+                <div class="stage-play-ribbon" id="btnLobbyPlay">
+                    <span data-i18n="lobbyPlay">Play</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Left Side Panel: Continue Run & Daily Challenge -->
+        <div class="lobby-side-panel">
+            <div class="lobby-continue-btn hidden" id="btnLobbyContinue">
+                <span class="continue-main" id="lobbyContinueText">⟳ Continue</span>
+                <span class="continue-sub" data-i18n="continueRunSub">from last checkpoint</span>
+            </div>
+            <div class="daily-card" id="lobbyDaily">
+                <div class="daily-title" data-i18n="dailyTitle">📅 DAILY CHALLENGE</div>
+                <div class="daily-goal" id="lobbyDailyGoal"></div>
+                <div class="daily-reward" id="lobbyDailyReward"></div>
+            </div>
+        </div>
+
+        <!-- Bottom Level Cards Container (2 Rows: 1-5 & 6-10) -->
+        <div class="lobby-bottom-container">
+            <div class="lobby-bottom-row" id="lobbyRow1">
+                <div class="level-card unlocked selected" id="levelBtn1">
+                    <span class="lvl-num">1</span>
+                    <div class="card-stars"><span>📜</span><span>📜</span><span>📜</span></div>
+                </div>
+                <div class="level-card locked" id="levelBtn2">
+                    <span class="lock-icon">🔒</span>
+                    <span class="lvl-sub">2</span>
+                </div>
+                <div class="level-card locked" id="levelBtn3">
+                    <span class="lock-icon">🔒</span>
+                    <span class="lvl-sub">3</span>
+                </div>
+                <div class="level-card locked" id="levelBtn4">
+                    <span class="lock-icon">🔒</span>
+                    <span class="lvl-sub">4</span>
+                </div>
+                <div class="level-card locked boss-card" id="levelBtn5">
+                    <span class="lock-icon">🔒</span>
+                    <span class="lvl-sub">5</span>
+                    <span class="boss-lvl-badge orochi">👹 BOSS 1</span>
+                </div>
+            </div>
+            <div class="lobby-bottom-row" id="lobbyRow2">
+                <div class="level-card locked" id="levelBtn6">
+                    <span class="lock-icon">🔒</span>
+                    <span class="lvl-sub">6</span>
+                </div>
+                <div class="level-card locked" id="levelBtn7">
+                    <span class="lock-icon">🔒</span>
+                    <span class="lvl-sub">7</span>
+                </div>
+                <div class="level-card locked" id="levelBtn8">
+                    <span class="lock-icon">🔒</span>
+                    <span class="lvl-sub">8</span>
+                </div>
+                <div class="level-card locked" id="levelBtn9">
+                    <span class="lock-icon">🔒</span>
+                    <span class="lvl-sub">9</span>
+                </div>
+                <div class="level-card locked boss-card dragon" id="levelBtn10">
+                    <span class="lock-icon">🔒</span>
+                    <span class="lvl-sub">10</span>
+                    <span class="boss-lvl-badge dragon">🐉 FINAL BOSS</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Left Bonus Buttons -->
+        <div class="lobby-footer-left">
+            <div class="side-btn">
+                <div class="side-badge">Ads</div>
+                <span>Remove Ads</span>
+            </div>
+            <div class="side-btn">
+                <span style="font-size: 24px;">🎬</span>
+                <span>Free Diamond</span>
+            </div>
+        </div>
+
+        <!-- Bottom Right Settings & Fullscreen -->
+        <div class="lobby-footer-right">
+            <div class="gear-btn" id="btnLobbyFullscreen" title="Toggle Fullscreen" style="margin-right: 12px; font-size: 22px;">⛶</div>
+            <div class="gear-btn" id="btnLobbySettings" title="Settings">⚙️</div>
+        </div>
+    </div>
+
+    <!-- 3. IN-GAME HUD & TOUCH CONTROLS -->
+    <div id="hudOverlay" class="screen-overlay hidden">
+        <!-- Top Left: Player Avatar, Lives, Currency -->
+        <div class="hud-top-left">
+            <div class="player-avatar-badge">
+                <div class="avatar-circle">
+                    <!-- Procedural Vector Silhouette Avatar -->
+                    <svg viewBox="0 0 60 60" class="avatar-svg">
+                        <circle cx="30" cy="30" r="28" fill="#0e1318"/>
+                        <!-- Kasa Hat -->
+                        <polygon points="30,8 8,24 52,24" fill="#08080a"/>
+                        <!-- Head -->
+                        <circle cx="30" cy="30" r="12" fill="#08080a"/>
+                        <!-- Glowing Blue Eyes -->
+                        <ellipse cx="26" cy="30" rx="4" ry="1.8" fill="#00f0ff" filter="drop-shadow(0 0 5px #00f0ff)"/>
+                        <ellipse cx="34" cy="30" rx="4" ry="1.8" fill="#00f0ff" filter="drop-shadow(0 0 5px #00f0ff)"/>
+                        <!-- Ribbon Ties -->
+                        <line x1="22" y1="24" x2="16" y2="44" stroke="#881a20" stroke-width="2.5"/>
+                        <line x1="38" y1="24" x2="44" y2="44" stroke="#881a20" stroke-width="2.5"/>
+                    </svg>
+                </div>
+                <div class="hud-life-info">
+                    <div class="hud-hearts" id="hudHearts">
+                        <span class="heart-icon active">❤️</span>
+                        <span class="heart-icon active">❤️</span>
+                        <span class="heart-icon active">❤️</span>
+                    </div>
+                    <div class="hud-player-hp-mini-wrap hidden" id="hudPlayerHpMiniWrap">
+                        <div class="hud-player-hp-mini-bg">
+                            <div class="hud-player-hp-mini-fill" id="hudPlayerHpMiniFill" style="width: 100%;"></div>
+                        </div>
+                        <span class="hud-player-hp-mini-text" id="hudPlayerHpMiniText">100 HP</span>
+                    </div>
+                    <span class="lives-text" id="hudLives">x 3</span>
+                </div>
+            </div>
+            <div class="hud-currency-list">
+                <div class="hud-curr-item coins">
+                    <span>🪙</span>
+                    <span id="hudCoins">839</span>
+                </div>
+                <div class="hud-curr-item gems">
+                    <span>💎</span>
+                    <span id="hudGems">40</span>
+                </div>
+                <div class="hud-curr-item scrolls">
+                    <span>📜</span>
+                    <span id="hudScrolls">x 0</span>
+                </div>
+                <div class="hud-curr-item timer">
+                    <span id="hudTimer">⏱ 0:00</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Top Center: Epic Duel Interface (Active during Boss Battles) -->
+        <div class="hud-boss-container hidden" id="hudBossContainer">
+            <!-- 1. Player Shinobi Duel Health Bar -->
+            <div class="duel-player-row">
+                <div class="duel-player-title-row">
+                    <div class="duel-player-identity">
+                        <span class="player-duel-badge">SHINOBI</span>
+                        <span class="player-duel-name">ARASHI</span>
+                        <span class="player-duel-kanji">嵐</span>
+                    </div>
+                    <div class="duel-player-hearts" id="duelPlayerHearts">
+                        <span class="duel-heart active">❤️</span>
+                        <span class="duel-heart active">❤️</span>
+                        <span class="duel-heart active">❤️</span>
+                    </div>
+                    <div class="player-hp-text" id="hudPlayerDuelHpText">100 / 100 HP</div>
+                </div>
+                <div class="player-bar-wrap">
+                    <div class="player-bar-bg">
+                        <div class="player-bar-fill" id="hudPlayerDuelFill" style="width: 100%;"></div>
+                        <div class="player-bar-glint"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- VS Combat Divider -->
+            <div class="duel-vs-divider">
+                <span class="vs-line"></span>
+                <span class="vs-badge">VS</span>
+                <span class="vs-line"></span>
+            </div>
+
+            <!-- 2. Boss Orochi Health Bar -->
+            <div class="boss-title-row">
+                <span class="boss-badge">BOSS</span>
+                <span class="boss-name" id="hudBossName">OROCHI - SHADOW DEMON SHOGUN</span>
+                <span class="boss-kanji" id="hudBossKanji">鬼影将軍 オロチ</span>
+                <span class="boss-phase-badge hidden" id="hudBossPhaseBadge">⚡ PHASE 2: 鬼神覚醒</span>
+            </div>
+            <div class="boss-bar-wrap">
+                <div class="boss-bar-bg">
+                    <div class="boss-bar-fill" id="hudBossFill" style="width: 100%;"></div>
+                    <div class="boss-bar-glint"></div>
+                    <div class="boss-bar-marker" style="left: 50%;" title="Phase 2 Threshold"></div>
+                </div>
+                <div class="boss-hp-text" id="hudBossHpText">100% (50/50)</div>
+            </div>
+        </div>
+
+        <!-- Tutorial / Info Toast -->
+        <div class="hud-tutorial hidden" id="hudTutorial"></div>
+
+        <!-- Top Right: Fullscreen & Pause Buttons -->
+        <div class="hud-top-right">
+            <div class="hud-pause-btn" id="btnHudFullscreen" title="Toggle Fullscreen" style="margin-right: 12px; font-size: 22px;">⛶</div>
+            <div class="hud-pause-btn" id="btnHudPause" title="Pause Game">❚❚</div>
+        </div>
+
+        <!-- Bottom Left: Virtual Movement Arrows -->
+        <div class="hud-bottom-left">
+            <div class="touch-arrow-btn" id="btnTouchLeft">
+                <span style="font-size: 38px;">&#10094;</span>
+                <span class="btn-key-hint">A / &#9664;</span>
+            </div>
+            <div class="touch-arrow-btn" id="btnTouchRight">
+                <span style="font-size: 38px;">&#10095;</span>
+                <span class="btn-key-hint">D / &#9654;</span>
+            </div>
+        </div>
+
+        <!-- Bottom Right: Virtual Action & Skill Buttons -->
+        <div class="hud-bottom-right">
+            <!-- 1. Primary Katana Melee Slash Button (Big combat button) -->
+            <div class="action-btn" id="btnTouchAttack" title="Katana Slash (J / Click)">
+                <svg viewBox="0 0 44 44" class="btn-svg-icon">
+                    <!-- Crossed Katana Blades -->
+                    <path d="M 8,36 Q 22,22 36,8" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" filter="drop-shadow(0 0 5px #00f0ff)"/>
+                    <circle cx="14" cy="30" r="3.5" fill="#d4af37"/>
+                    <line x1="10" y1="34" x2="6" y2="38" stroke="#d4af37" stroke-width="4.5" stroke-linecap="round"/>
+                </svg>
+                <span class="btn-key-hint">SLASH</span>
+                <div class="cooldown-mask" id="maskAttack"></div>
+            </div>
+
+            <!-- 2. Jump & Double Jump / Wall Kick -->
+            <div class="action-btn" id="btnTouchJump" title="Jump / Wall Kick (SPACE)">
+                <span class="btn-icon">🥷</span>
+                <span class="btn-key-hint">JUMP</span>
+            </div>
+
+            <!-- 3. Katana Dash Slash Button -->
+            <div class="action-btn" id="btnTouchDash" title="Shadow Dash (L / Shift)">
+                <span class="btn-icon">⚡</span>
+                <span class="btn-key-hint">DASH</span>
+                <div class="cooldown-mask" id="maskDash"></div>
+            </div>
+
+            <!-- 4. Cross-Fire Shuriken Throw Button (4-Point Razor Cross Star) -->
+            <div class="action-btn" id="btnTouchShuriken" title="Cross-Fire Shuriken (K)">
+                <svg viewBox="0 0 44 44" class="btn-svg-icon">
+                    <polygon points="22,4 26,17 39,22 26,27 22,40 18,27 5,22 18,17" fill="#00f0ff" stroke="#ffffff" stroke-width="1.8" filter="drop-shadow(0 0 6px #00f0ff)"/>
+                    <circle cx="22" cy="22" r="3.8" fill="#080c14" stroke="#00f0ff" stroke-width="1.5"/>
+                </svg>
+                <span class="btn-key-hint">CROSS</span>
+                <div class="cooldown-mask" id="maskShuriken"></div>
+            </div>
+
+            <!-- 5. Ninja Ground Slide / Roll Button -->
+            <div class="action-btn" id="btnTouchSlide" title="Ninja Slide (S / Down)">
+                <span class="btn-icon">🌀</span>
+                <span class="btn-key-hint">SLIDE</span>
+            </div>
+
+            <!-- 6. Disguise Log Button -->
+            <div class="action-btn" id="btnTouchDisguise" title="Disguise Log (U)">
+                <span class="btn-icon">🪵</span>
+                <span class="btn-key-hint">LOG</span>
+                <div class="cooldown-mask" id="maskDisguise"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. PAUSE SCREEN -->
+    <div id="pauseScreen" class="screen-overlay hidden">
+        <div class="modal-dialog">
+            <div class="modal-title" data-i18n="paused">GAME PAUSED</div>
+            <button class="modal-btn" id="btnResume" data-i18n="resume">RESUME</button>
+            <button class="modal-btn" id="btnRestart" data-i18n="retry">RETRY</button>
+            <button class="modal-btn shop-accent-btn" id="btnPauseShop">🥋 <span data-i18n="shop">NINJA SHOP</span></button>
+            <button class="modal-btn" id="btnPauseSettings" data-i18n="settings">SETTINGS</button>
+            <button class="modal-btn" id="btnPauseQuit" data-i18n="levelSelect">LEVEL SELECT</button>
+        </div>
+    </div>
+
+    <!-- 5. SETTINGS SCREEN -->
+    <div id="settingsScreen" class="screen-overlay hidden">
+        <div class="settings-scroll-box">
+            <div class="katana-crest" data-i18n="settings">SETTINGS</div>
+            <button class="scroll-btn" id="btnToggleMusic">Music : On</button>
+            <button class="scroll-btn" id="btnToggleSfx">Sound : On</button>
+            <button class="scroll-btn" id="btnGraphicsQuality">Graphics : Ultra ✨</button>
+            <button class="scroll-btn" id="btnDifficulty">Difficulty : Normal</button>
+            <button class="scroll-btn" id="btnTouchSize">Buttons : Medium</button>
+            <button class="scroll-btn" id="btnLanguage">Language : English</button>
+            <button class="scroll-btn" id="btnTutorialReset" data-i18n="tutorialReset">Replay Tutorial</button>
+            <button class="scroll-btn" id="btnRateUs">Rate us</button>
+            <button class="scroll-btn" id="btnAdsSetting">Ads setting</button>
+            <button class="scroll-btn" id="btnPrivacy">Privacy Policy</button>
+            <button class="scroll-btn settings-back" id="btnSettingsBack" data-i18n="back">Back</button>
+            <div class="settings-hints" data-i18n="settingsTip">
+                Tip: [Esc] Pause &bull; [L/Shift] Dash &bull; [U] Disguise &bull; [S] Slide
+            </div>
+        </div>
+    </div>
+
+    <!-- 6. GAME OVER SCREEN -->
+    <div id="gameOverScreen" class="screen-overlay hidden">
+        <div class="modal-dialog">
+            <div class="seal-badge defeat">無念</div>
+            <div class="modal-title defeat" data-i18n="shadowFallen">SHADOW FALLEN</div>
+            <div class="stats-summary">
+                <span style="color: #f8c11e;">🪙 <span id="goCoins">0</span></span>
+                <span style="color: #4df2ff;">💎 <span id="goGems">0</span></span>
+            </div>
+            <button class="modal-btn revive-btn" id="btnContinueRevive">❤️ CONTINUE (💎 10)</button>
+            <button class="modal-btn" id="btnRetry" data-i18n="retryStage">RETRY STAGE</button>
+            <button class="modal-btn shop-accent-btn" id="btnGameOverShop">🥋 <span data-i18n="shop">NINJA SHOP</span></button>
+            <button class="modal-btn" id="btnGameOverLobby" data-i18n="levelSelect">LEVEL SELECT</button>
+        </div>
+    </div>
+
+    <!-- 7. VICTORY SCREEN -->
+    <div id="victoryScreen" class="screen-overlay hidden">
+        <div class="modal-dialog">
+            <div class="seal-badge victory">大勝利</div>
+            <div class="modal-title" data-i18n="stageCleared">STAGE CLEARED</div>
+            <div class="victory-stars">
+                <span class="star" id="vicStar1">📜</span>
+                <span class="star" id="vicStar2">📜</span>
+                <span class="star" id="vicStar3">📜</span>
+            </div>
+            <div class="stats-summary">
+                <span style="color: #f8c11e;">🪙 <span id="vicCoins">+0</span></span>
+                <span style="color: #4df2ff;">💎 <span id="vicGems">+0</span></span>
+                <span style="color: #e6dfc8;">📜 <span id="vicScrolls">0/3</span></span>
+            </div>
+            <div class="vic-extra" id="vicExtra"></div>
+            <button class="modal-btn" id="btnNextLevel" data-i18n="nextStage">NEXT STAGE</button>
+            <button class="modal-btn shop-accent-btn" id="btnVictoryShop">🥋 <span data-i18n="shop">NINJA SHOP</span></button>
+            <button class="modal-btn" id="btnVictoryLobby" data-i18n="levelSelect">LEVEL SELECT</button>
+        </div>
+    </div>
+
+    <!-- 8. NINJA DOJO SHOP SCREEN (दुकान / 武具店) -->
+    <div id="shopScreen" class="screen-overlay hidden">
+        <div class="shop-container">
+            <!-- Shop Header -->
+            <div class="shop-header">
+                <button class="shop-back-btn" id="btnShopBack" title="Back">
+                    <span>◀ BACK</span>
+                </button>
+                <div class="shop-title-wrap">
+                    <div class="shop-kanji-title">忍者道場・武具店</div>
+                    <h2 class="shop-main-title">NINJA DOJO SHOP <span class="shop-sub-hi">(निंजा दुकान)</span></h2>
+                </div>
+                <!-- Currency Display -->
+                <div class="shop-currency-wrap">
+                    <div class="curr-item coins">
+                        <span class="icon-coin">🪙</span>
+                        <span id="shopCoins">839</span>
+                    </div>
+                    <div class="curr-item gems">
+                        <span class="icon-gem">💎</span>
+                        <span id="shopGems">40</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ninja Selection Cards Grid -->
+            <div class="shop-roster-grid" id="shopRosterGrid">
+                <!-- Dynamically populated by ShopManager -->
+            </div>
+
+            <!-- Shop Footer Details & Hint -->
+            <div class="shop-footer-bar">
+                <div class="shop-footer-info" id="shopFooterInfo">
+                    <span class="shop-equipped-label">Currently Equipped:</span>
+                    <span class="shop-equipped-name" id="shopEquippedName">SHADOW ARASHI (छाया अरशी)</span>
+                </div>
+                <div class="shop-footer-hint">
+                    💡 दुश्मन मारने और स्टेज से सिक्के (Coins) जमा करें और नए शक्तिशाली निंजा अनलॉक करें!
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 9. ROTATE DEVICE OVERLAY (FOR SMARTPHONES IN PORTRAIT MODE) -->
+<div id="rotateScreen" class="rotate-overlay hidden">
+    <div class="rotate-box">
+        <div class="rotate-icon-anim">
+            <svg viewBox="0 0 100 100" class="rotate-svg">
+                <rect x="25" y="15" width="50" height="70" rx="8" fill="none" stroke="#d4af37" stroke-width="4"/>
+                <circle cx="50" cy="76" r="3.5" fill="#d4af37"/>
+                <line x1="40" y1="22" x2="60" y2="22" stroke="#d4af37" stroke-width="2.5" stroke-linecap="round"/>
+                <!-- Curved arrow -->
+                <path d="M 85,35 A 40,40 0 0,0 65,12" fill="none" stroke="#00f0ff" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="8,4"/>
+                <polygon points="65,5 65,19 53,12" fill="#00f0ff"/>
+            </svg>
+        </div>
+        <h2>ROTATE YOUR DEVICE</h2>
+        <p>Please rotate your phone to <strong>Landscape</strong> mode for the best ninja gameplay.</p>
+        <div class="rotate-hint-hi">बेस्ट गेमिंग के लिए स्क्रीन को आड़ा (Landscape) करें</div>
+    </div>
+</div>
+
+<!-- Load Game Scripts with Cache Busting -->
+<script src="js/i18n.js?v=8.0"></script>
+<script src="js/audio.js?v=8.0"></script>
+<script src="js/input.js?v=8.0"></script>
+<script src="js/particles.js?v=8.0"></script>
+<script src="js/camera.js?v=8.0"></script>
+<script src="js/projectiles.js?v=8.0"></script>
+<script src="js/player.js?v=8.0"></script>
+<script src="js/enemies.js?v=8.0"></script>
+<script src="js/world.js?v=8.0"></script>
+<script src="js/boss-orochi.js?v=8.0"></script>
+<script src="js/boss-dragon.js?v=8.0"></script>
+<script src="js/shop.js?v=8.0"></script>
+<script src="js/levels.js?v=8.0"></script>
+<script src="js/renderer.js?v=8.0"></script>
+<script src="js/game.js?v=8.0"></script>
+
+</body>
+</html>
